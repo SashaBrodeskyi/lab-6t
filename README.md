@@ -1,5 +1,28 @@
 # Лабораторна робота 6: Принцип абстракції. Абстрактні класи та інтерфейси
 
+## Збірка та запуск
+
+Потрібні JDK 17 або новіший та Maven. У корені проєкту виконайте:
+
+```shell
+mvn clean package
+```
+
+В IntelliJ IDEA відкрийте кореневий `pom.xml` як Maven-проєкт.
+Для запуску виберіть `Main` у модулі потрібного завдання.
+
+```shell
+java -cp Animal/target/classes Main
+java -cp Movable/target/classes Main
+java -cp SmartPhone/target/classes Main
+java -cp Car/target/classes Main
+java -cp draw/target/classes ua.opnu.Main
+mvn -f list/pom.xml javafx:run
+```
+
+Draw використовує абстрактний клас `DrawShape`. Кнопка `Clear` очищає поле.
+У SortingList повторне натискання тієї самої кнопки змінює напрямок сортування.
+
 ## Завдання 1. Клас Animal
 
 Даний наступний абстрактний клас

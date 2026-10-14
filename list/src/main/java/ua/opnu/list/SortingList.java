@@ -118,19 +118,39 @@ public class SortingList extends Application {
         // Обробка натискання кнопки за допомогою об'єкта анонімного класу,
         // реалізує інтерфейс Comparable
 
-        final boolean[] order = {true};
+        final boolean[] order = {true, true, true};
 
         sortByNameButton.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent event) {
                 students.sort(new NameSorter(order[0]));
                 order[0] = !order[0];
+                order[1] = true;
+                order[2] = true;
             }
         });
 
         // TODO: Обробка натискання на кнопку "Сортувати за прізвищем"
+        sortByLastNameButton.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent event) {
+                students.sort(new LastNameSorter(order[1]));
+                order[1] = !order[1];
+                order[0] = true;
+                order[2] = true;
+            }
+        });
 
         // TODO: Обробка натискання на кнопку "Сортувати за оцінкою"
+        sortByMarkButton.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent event) {
+                students.sort(new AvgMarkSorter(order[2]));
+                order[2] = !order[2];
+                order[0] = true;
+                order[1] = true;
+            }
+        });
 
         // Створюємо горизонтальний ряд
         HBox hb = new HBox();
